@@ -332,9 +332,3 @@ La aplicación dispara alertas críticas mediante `appLogger.logCriticalAlert(..
 
 Además, en el pipeline CI/CD, cualquier fallo de verificación en `deploy-verify` emite una anotación de error crítica visible directamente en el resumen del workflow en GitHub Actions.
 
----
-
-## Documentación operativa y presentación
-
-- **Operación diaria, troubleshooting y rollback:** consulta el [Manual de Operaciones](docs/MANUAL_OPERACIONES.md).
-- **Exposición académica y guion de demo en vivo:** consulta el [Guion de Presentación](docs/GUION_PRESENTACION.md).
