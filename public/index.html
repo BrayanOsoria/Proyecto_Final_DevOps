@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestor de Tareas DevOps — ITLA</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">ITLA</div>
+          <div>
+            <h1 class="brand-title">Gestor de Tareas DevOps</h1>
+            <p class="brand-subtitle">
+              Panel operativo de ingeniería — Instituto Tecnológico de Las Américas
+            </p>
+          </div>
+        </div>
+
+        <div class="header-meta">
+          <span
+            id="health-badge"
+            class="health-badge health-badge--loading"
+            aria-live="polite"
+          >
+            <span class="health-dot" aria-hidden="true"></span>
+            <span id="health-badge-text">Verificando sistema...</span>
+          </span>
+          <nav class="header-links" aria-label="Endpoints de observabilidad">
+            <a
+              href="/health"
+              class="header-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              /health
+            </a>
+            <a
+              href="/metrics"
+              class="header-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              /metrics
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="summary-grid" aria-label="Resumen de tareas y estado del servicio">
+        <article class="summary-card">
+          <span class="summary-label">Total de tareas</span>
+          <strong id="summary-total" class="summary-value">0</strong>
+          <span class="summary-hint">Registradas en el sistema</span>
+        </article>
+
+        <article class="summary-card summary-card--pending">
+          <span class="summary-label">Pendientes</span>
+          <strong id="summary-pending" class="summary-value">0</strong>
+          <span class="summary-hint">Por ejecutar o validar</span>
+        </article>
+
+        <article class="summary-card summary-card--completed">
+          <span class="summary-label">Completadas</span>
+          <strong id="summary-completed" class="summary-value">0</strong>
+          <span class="summary-hint">Finalizadas con éxito</span>
+        </article>
+
+        <article class="summary-card summary-card--infra">
+          <span class="summary-label">Estado BD / Uptime</span>
+          <strong id="summary-db" class="summary-value summary-value--status">
+            Comprobando...
+          </strong>
+          <span id="summary-uptime" class="summary-hint">Uptime: --</span>
+        </article>
+      </section>
+
+      <div class="feedback-region">
+        <div
+          id="status-banner"
+          class="feedback feedback--status"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+        <div
+          id="error-banner"
+          class="feedback feedback--error"
+          role="alert"
+          aria-live="assertive"
+          hidden
+        ></div>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <div class="panel-header">
+            <h2 id="form-heading" class="panel-title">Nueva tarea</h2>
+            <p class="panel-description">
+              Registra una actividad o incidente en el flujo DevOps.
+            </p>
+          </div>
+
+          <form id="task-form" class="task-form" novalidate>
+            <div class="form-field">
+              <label for="task-title" class="form-label">
+                Título <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="task-title"
+                name="titulo"
+                type="text"
+                class="form-control"
+                required
+                maxlength="120"
+                autocomplete="off"
+                placeholder="Ej. Configurar pipeline CI/CD en GitHub Actions"
+              />
+              <span class="field-hint">Obligatorio. Máximo 120 caracteres.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="task-priority" class="form-label">Prioridad</label>
+              <select id="task-priority" name="prioridad" class="form-control">
+                <option value="alta">Alta</option>
+                <option value="media" selected>Media</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="task-description" class="form-label">
+                Descripción <span class="optional-tag">(opcional)</span>
+              </label>
+              <textarea
+                id="task-description"
+                name="descripcion"
+                class="form-control form-textarea"
+                rows="3"
+                maxlength="500"
+                placeholder="Contexto técnico, entorno afectado o criterios de aceptación..."
+              ></textarea>
+              <span class="field-hint">Opcional. Máximo 500 caracteres.</span>
+            </div>
+
+            <button type="submit" id="submit-task-btn" class="btn btn--primary btn--full">
+              Agregar tarea
+            </button>
+          </form>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-heading">
+          <div class="list-toolbar">
+            <div>
+              <h2 id="list-heading" class="panel-title">Tareas registradas</h2>
+              <p id="list-counter" class="panel-description">Mostrando 0 tareas</p>
+            </div>
+
+            <div class="filter-group" role="group" aria-label="Filtrar tareas por estado">
+              <button
+                type="button"
+                class="filter-btn is-active"
+                data-filter="todas"
+                aria-pressed="true"
+              >
+                Todas
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="pendientes"
+                aria-pressed="false"
+              >
+                Pendientes
+              </button>
+              <button
+                type="button"
+                class="filter-btn"
+                data-filter="completadas"
+                aria-pressed="false"
+              >
+                Completadas
+              </button>
+            </div>
+          </div>
+
+          <div id="loading-state" class="state-box" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <p class="state-text">Cargando tareas y estado del sistema...</p>
+          </div>
+
+          <div id="empty-state" class="state-box" hidden>
+            <p id="empty-state-title" class="state-title">No hay tareas para mostrar</p>
+            <p id="empty-state-subtitle" class="state-text">
+              Agrega una nueva tarea desde el formulario para comenzar.
+            </p>
+          </div>
+
+          <ul id="task-list" class="task-list" aria-live="polite"></ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>DevOps ITLA — Gestión de tareas y observabilidad</span>
+        <span id="metrics-summary" class="footer-metrics">Métricas: sincronizando...</span>
+      </div>
+    </footer>
+  </body>
+</html>
