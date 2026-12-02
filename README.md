@@ -1,4 +1,4 @@
-# Gestor de Tareas DevOps — Proyecto Final ITLA
+# Gestor de Tareas DevOps — Proyecto Final ITLA 
 
 Aplicación web full-stack de gestión de tareas (`proyecto-final-devops-itla`, versión `1.0.0`) construida con Node.js 20 LTS, Express y persistencia en SQLite mediante `sql.js`. Incluye observabilidad integrada (`/health`, `/metrics` compatible con Prometheus y logging estructurado en JSON con Winston), pruebas automatizadas con Jest y Supertest, análisis estático con ESLint 9, contenerización con Docker y Docker Compose, y un pipeline CI/CD completo en GitHub Actions con publicación y verificación automática en GitHub Container Registry (`ghcr.io`).
 
@@ -100,7 +100,7 @@ docker compose version
 
 ## Instalación y ejecución en local
 
-Abre PowerShell en la raíz del proyecto (`C:\Users\elbra\.gemini\antigravity\scratch\Proyecto_Final_DevOps` o la ruta donde hayas clonado el repositorio):
+Abre PowerShell en la raíz del proyecto ( la ruta donde hayas clonado el repositorio):
 
 1. **Instalar dependencias exactamente según el lockfile:**
 
