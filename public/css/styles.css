@@ -517,6 +517,11 @@ textarea:focus-visible {
   background-color: var(--slate-50);
 }
 
+
+.state-box[hidden] {
+  display: none;
+}
+
 .state-title {
   margin: 0;
   font-weight: 700;
